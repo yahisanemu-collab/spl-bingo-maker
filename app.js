@@ -10,7 +10,7 @@ const $=id=>document.getElementById(id);
 const modes=[...keys,'all'];
 const STORAGE='splatoon3-achievement-bingo-v3';
 const lines=[...Array.from({length:5},(_,r)=>Array.from({length:5},(_,c)=>r*5+c)),...Array.from({length:5},(_,c)=>Array.from({length:5},(_,r)=>r*5+c)),[0,6,12,18,24],[4,8,12,16,20]];
-const defaults=()=>({version:3,settings:{difficulty:'all',excluded:[]},board:null,history:[],totals:{bingo:0,boards:0,full:0}});
+const defaults=()=>({version:4,settings:{difficulty:'all',excluded:[]},board:null,history:[],totals:{bingo:0,boards:0,full:0}});
 let state=defaults(), storageError=false, discardedBoard=false;
 
 function parseCSV(text){
@@ -69,16 +69,33 @@ async function loadMissions(){
 }
 
 function missionIds(cells){return Array.isArray(cells)?cells.map(m=>typeof m==='string'?m:m?.id):[];}
+// Previous ID suffixes in the order of the new mission numbers.
+const previousNumbers={
+  easy: [1, 3, 28, 29, 6, 7, 32, 9, 19, 10, 20, 37, 11, 12, 13, 17, 42, 43, 44, 45, 46, 47, 48, 49, 50],
+  normal: [1, 2, 28, 29, 5, 31, 9, 13, 34, 14, 36, 8, 38, 39, 40, 41, 42, 43, 22, 45, 46, 47, 48, 49, 50],
+  hard: [26, 1, 28, 29, 30, 31, 32, 11, 34, 12, 36, 6, 13, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50],
+  extreme: [26, 1, 28, 29, 5, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50],
+  lucky: [26, 27, 9, 11, 13, 19, 17, 33, 34, 23, 36, 37, 18, 25, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52],
+};
+function migrateMissionId(id){
+  if(typeof id!=='string') return id;
+  const match=/^(easy|normal|hard|extreme|lucky)-(\d+)$/.exec(id);
+  if(!match) return id;
+  const [,difficulty,number]=match;
+  const index=previousNumbers[difficulty].indexOf(Number(number));
+  return index<0 ? 'removed-'+id : difficulty+'-'+(index+1);
+}
 function migrateRecord(v){
   const out=defaults(); if(!v||typeof v!=='object')return out;
+  const convert=v.version>=4 ? id=>id : migrateMissionId;
   out.settings.difficulty=modes.includes(v.settings?.difficulty)?v.settings.difficulty:'all';
-  out.settings.excluded=Array.isArray(v.settings?.excluded)?v.settings.excluded.filter(id=>typeof id==='string'):[];
+  out.settings.excluded=Array.isArray(v.settings?.excluded)?v.settings.excluded.filter(id=>typeof id==='string').map(convert).filter(id=>byId.has(id)):[];
   for(const k of ['bingo','boards','full'])out.totals[k]=Math.max(0,Number(v.totals?.[k])||0);
-  out.history=latestPerBoard((Array.isArray(v.history)?v.history:[]).filter(r=>r&&typeof(r.boardId||r.id)==='string'&&Array.isArray(r.done)&&Array.isArray(r.lines)).map(r=>({id:r.id,boardId:r.boardId||r.id,kind:r.kind,time:r.time,difficulty:r.difficulty,cells:missionIds(r.cells),done:r.done,lines:r.lines,contribution:r.contribution})).filter(r=>r.cells.length===25&&r.cells.every(id=>typeof id==='string')&&new Set(r.cells).size===25));
-  if(v.board){const b=v.board,cells=missionIds(b.cells);
+  out.history=latestPerBoard((Array.isArray(v.history)?v.history:[]).filter(r=>r&&typeof(r.boardId||r.id)==='string'&&Array.isArray(r.done)&&Array.isArray(r.lines)).map(r=>({id:r.id,boardId:r.boardId||r.id,kind:r.kind,time:r.time,difficulty:r.difficulty,cells:missionIds(r.cells).map(convert),done:r.done.map(convert),lines:r.lines,contribution:r.contribution})).filter(r=>r.cells.length===25&&r.cells.every(id=>typeof id==='string')&&new Set(r.cells).size===25));
+  if(v.board){const b=v.board,cells=missionIds(b.cells).map(convert);
     if(cells.length===25&&new Set(cells).size===25&&cells.every(id=>byId.has(id))){
       const earnedLines=[...new Set((Array.isArray(b.earnedLines)?b.earnedLines:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<12))];
-      out.board={id:b.id,boardId:b.boardId,created:b.created,difficulty:b.difficulty,cells,done:[...new Set((Array.isArray(b.done)?b.done:[]).filter(id=>cells.includes(id)))],earnedLines,earnedFull:!!b.earnedFull,contribution:b.contribution||{bingo:earnedLines.length,boards:earnedLines.length?1:0,full:b.earnedFull?1:0}};
+      out.board={id:b.id,boardId:b.boardId,created:b.created,difficulty:b.difficulty,cells,done:[...new Set((Array.isArray(b.done)?b.done:[]).map(convert).filter(id=>cells.includes(id)))],earnedLines,earnedFull:!!b.earnedFull,contribution:b.contribution||{bingo:earnedLines.length,boards:earnedLines.length?1:0,full:b.earnedFull?1:0}};
     }else discardedBoard=true;
   }
   const counted=new Set(out.history.map(r=>r.boardId));
@@ -113,12 +130,17 @@ function fmt(t){ return new Date(t).toLocaleString('ja-JP',{year:'numeric',month
 function plan(){
   if(catalogState!=='ready') return {error:catalogState==='loading'?'目標を読み込み中…':'目標を読み込めませんでした。ページを再読み込みしてください。',pool:[]};
   const difficulty=state.settings.difficulty;
-  const pool=missions.filter(m=>enabled(m) && (difficulty==='all' || m.difficulty===difficulty));
-  const supplement=pool.length<25 && difficulty!=='all' && difficulty!=='lucky'
-    ? missions.filter(m=>enabled(m) && m.difficulty==='lucky') : [];
-  const count=pool.length+supplement.length;
-  if(count<25) return {error:`抽選対象が ${count} 件です。25件以上必要です。`, pool, supplement, count};
-  return {pool,supplement,count};
+  const luckyCount=difficulty==='lucky' ? 25 : 4;
+  const primaryCount=25-luckyCount;
+  const lucky=missions.filter(m=>enabled(m) && m.difficulty==='lucky');
+  const pool=missions.filter(m=>enabled(m) && m.difficulty!=='lucky' &&
+    (difficulty==='all' || m.difficulty===difficulty));
+  const count=pool.length+lucky.length;
+  const name=difficulty==='all' ? '運以外' : tag(difficulty);
+  let error;
+  if(pool.length<primaryCount) error=name+'の目標が'+primaryCount+'件必要です（現在'+pool.length+'件）。';
+  else if(lucky.length<luckyCount) error='運の目標が'+luckyCount+'件必要です（現在'+lucky.length+'件）。';
+  return {pool,lucky,primaryCount,luckyCount,count,error};
 }
 function validate(){
   const p=plan();
@@ -133,8 +155,8 @@ function settingsChanged(){ refreshPool(); validate(); save(); }
 function generate(){
   const p=validate();
   if(p.error){ showPage('play'); return; }
-  const primary=shuffle(p.pool).slice(0,25);
-  const picked=shuffle([...primary,...shuffle(p.supplement).slice(0,25-primary.length)]);
+  const primary=shuffle(p.pool).slice(0,p.primaryCount);
+  const picked=shuffle([...primary,...shuffle(p.lucky).slice(0,p.luckyCount)]);
   state.board={ id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2), boardId:Date.now().toString(36), difficulty:state.settings.difficulty, created:Date.now(), cells:picked.map(m=>m.id), done:[], earnedLines:[], earnedFull:false, contribution:{bingo:0,boards:0,full:0} };
   render(); save(); showPage('play'); announce('新しいビンゴを生成しました。');
 }
