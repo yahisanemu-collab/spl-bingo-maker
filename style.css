@@ -155,9 +155,6 @@ dialog::backdrop{background:rgba(15,23,42,.5)}
     linear-gradient(180deg,#ffffff,#f7f9fd);
   border:1px solid #dbe3ee;
 }
-.achievement.full{
-  background:radial-gradient(circle at top right, rgba(186,48,176,.15), transparent 34%), linear-gradient(180deg,#ffffff,#faf6fb);
-}
 .card-title{font-size:12px;letter-spacing:.06em;color:var(--muted);font-weight:700}
 .big{font-size:clamp(32px,6vw,46px);font-weight:900;line-height:1.05;margin:10px 0 6px;letter-spacing:-.04em}
 .card-difficulty{font-size:clamp(30px,5.4vw,40px);font-weight:900;line-height:1.05;margin:8px 0 10px;color:#1f2430}
@@ -189,7 +186,6 @@ dialog::backdrop{background:rgba(15,23,42,.5)}
 /* Achievement ticket */
 #dialog{border-radius:12px;width:min(590px,96vw);max-height:95vh;overflow:auto}
 .achievement{--rank:#343bc4;--rank-text:#fff;--bright:#aeb5ff;position:relative;text-align:left;background:#222326;color:#fff;border:0;border-radius:5px;padding:0;overflow:hidden;box-shadow:none;font-family:"Yu Gothic UI",Meiryo,system-ui,sans-serif}
-.achievement.full{background:#222326;border:0}
 [data-diff="easy"]{--rank:#343bc4;--rank-text:#fff;--bright:#9da4ff}
 [data-diff="normal"]{--rank:#2cb721;--rank-text:#10260d;--bright:#8ce775}
 [data-diff="hard"]{--rank:#9025c6;--rank-text:#fff;--bright:#df9bff}
@@ -222,7 +218,7 @@ dialog::backdrop{background:rgba(15,23,42,.5)}
 
 /* Full clear: metallic frame and a restrained, luminous spectrum. */
 .achievement.full{
-  --foil:linear-gradient(115deg,#ffe09a,var(--gem) 18%,var(--glint) 35%,#fffbe5 43%,var(--gem) 59%,var(--glint) 82%,#ffdc87);
+  --foil:linear-gradient(110deg,#f5cd72 0%,#fff4c8 17%,#edb6ec 35%,#a2d9f4 54%,#bfe7b1 70%,#fff1bb 85%,#d9a54c 100%);
   border:3px solid transparent;border-radius:8px;
   background:linear-gradient(143deg,#24212b 0%,#181b2b 50%,#332735 100%) padding-box,var(--foil) border-box;
   box-shadow:0 5px 20px #4d3a402f,inset 0 0 0 1px #f5df9e55;
@@ -245,22 +241,13 @@ dialog::backdrop{background:rgba(15,23,42,.5)}
   border:1px solid #f6dd9c88;border-radius:4px;background:#f6dd9c12;
   box-shadow:0 0 14px #f6dd9c25;
 }
+.achievement.full .mini .linehit{background:#f9dfa1;border:1px solid #ffefca}
+.achievement.full .mini .linehit:nth-child(5n+1){background:#eecdf5;border-color:#fae9ff}
+.achievement.full .mini .linehit:nth-child(5n+2){background:#c0d9fd;border-color:#e9f2ff}
+.achievement.full .mini .linehit:nth-child(5n+3){background:#a8e5df;border-color:#e4ffff}
+.achievement.full .mini .linehit:nth-child(5n+4){background:#d6edb5;border-color:#effad9}
+.achievement.full .mini .linehit:nth-child(5n+5){background:#f8dfa2;border-color:#fff2c8}
 .achievement.full .difficulty-banner{border-top:2px solid #ffe0a1}
-.achievement.full[data-diff="easy"]{--gem:#8daaff;--glint:#abf5ff}
-.achievement.full[data-diff="normal"]{--gem:#76e99d;--glint:#e0ff90}
-.achievement.full[data-diff="hard"]{--gem:#ce97ff;--glint:#ffbde6}
-.achievement.full[data-diff="extreme"]{--gem:#ffad54;--glint:#ffe978}
-.achievement.full[data-diff="lucky"]{--gem:#55e3d0;--glint:#a0edff}
-.achievement.full[data-diff="all"]{--gem:#829dc7;--glint:#c4d5ef}
-.achievement.full .mini .linehit{
-  background:linear-gradient(135deg,var(--glint),var(--gem));
-  border-color:#ffffff99;
-}
-.achievement.full .mini .linehit:nth-child(6n+1),
-.achievement.full .mini .linehit:nth-child(4n+5):nth-child(-n+21){
-  background:linear-gradient(135deg,#fffce2,#ffc75b);
-}
-.achievement.full[data-diff] .difficulty-banner{background:var(--foil);color:#302538}
 
 /* Existing layout rules moved out of HTML. */
 .board-hint{text-align:center}
