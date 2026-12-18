@@ -195,7 +195,7 @@ dialog::backdrop{background:rgba(15,23,42,.5)}
 [data-diff="hard"]{--rank:#9025c6;--rank-text:#fff;--bright:#df9bff}
 [data-diff="extreme"]{--rank:#cfb121;--rank-text:#161616;--bright:#f5da58}
 [data-diff="lucky"]{--rank:#1ec0ad;--rank-text:#161616;--bright:#4fe4d1}
-[data-diff="all"]{--rank:#60789c;--rank-text:#fff;--bright:#b5d8e0;--rank-mix:linear-gradient(110deg,#506e98,#467981)}
+[data-diff="all"]{--rank:#60789c;--rank-text:#fff;--bright:#b5d8e0}
 .ticket-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 22px 12px;border-top:7px solid var(--rank);border-bottom:1px solid #ffffff26}
 .achievement .card-title{font-size:11px;color:#e1e1e1;letter-spacing:.035em;font-weight:600}
 .ticket-kicker{font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--bright);white-space:nowrap}
@@ -218,10 +218,6 @@ dialog::backdrop{background:rgba(15,23,42,.5)}
 @media(max-width:420px){.ticket-top{padding:12px 12px 10px}.ticket-body{padding:18px 12px;gap:10px}.difficulty-banner{padding:12px}.ticket-date{padding-right:8px;font-size:10px}.ticket-kicker{font-size:9px;letter-spacing:.05em}.achievement .card-title{font-size:10px}.achievement .mini{gap:3px}}
 @media(max-width:600px){.pool-scroll{height:230px}.history-actions{gap:5px}.history-actions button{padding:6px 9px}}
 
-/* Mixed difficulty, with a subdued blue/teal palette */
-.difficulty label[data-diff="all"]:has(input:checked),
-.achievement[data-diff="all"] .difficulty-banner,
-.history-item[data-diff="all"] .history-rank{background:var(--rank-mix)}
 .mini .unknown.hit{background:#848996}
 
 /* Full clear: metallic frame and a restrained, luminous spectrum. */
