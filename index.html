@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Splatoon3 実績解除ビンゴ</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main>
+  <header class="topbar">
+    <h1>Splatoon3 実績解除ビンゴ</h1>
+    <p class="lead">対戦中の目標をランダムに並べて、達成状況を記録できるビンゴです。</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b id="lifeBingo">0</b><span>ビンゴ成立ライン</span></div>
+    <div class="stat"><b id="lifeFull">0</b><span>累積クリア数</span></div>
+  </div>
+  <p id="storageStatus" class="hint" aria-live="polite"></p>
+  <p id="catalogStatus" class="hint" aria-live="polite" hidden></p>
+
+  <nav class="menu" aria-label="画面切り替え">
+    <button data-page="play" aria-current="page">ビンゴ</button>
+    <button data-page="settings">設定</button>
+    <button data-page="historyPage">実績履歴</button>
+  </nav>
+
+  <section class="page-card page" id="play">
+    <div class="controls">
+      <fieldset class="difficulty">
+        <legend>難易度</legend>
+        <label data-diff="easy"><input type="radio" name="difficulty" value="easy"> EASY</label>
+        <label data-diff="normal"><input type="radio" name="difficulty" value="normal"> NORMAL</label>
+        <label data-diff="hard"><input type="radio" name="difficulty" value="hard"> HARD</label>
+        <label data-diff="extreme"><input type="radio" name="difficulty" value="extreme"> EXTREME</label>
+        <label data-diff="lucky"><input type="radio" name="difficulty" value="lucky"> 運</label>
+        <label data-diff="all"><input type="radio" name="difficulty" value="all"> ランダム</label>
+      </fieldset>
+      <div class="buttons">
+        <button id="quickGenerate" class="primary" disabled>新しいビンゴ</button>
+        <button id="reset" disabled>ビンゴをリセット</button>
+      </div>
+    </div>
+
+    <div class="row board-head">
+      <h2>ビンゴ <span id="activeDifficulty" class="muted"></span></h2>
+      <div class="progress">
+        <b id="cleared">0 / 25 マス</b>
+        <b id="bingo">0 / 12 BINGO</b>
+      </div>
+    </div>
+    <p id="playMessage" class="hint" aria-live="polite"></p>
+    <div id="board" class="board" aria-label="5×5 ビンゴ"></div>
+    <div id="legend" class="legend"></div>
+    <p class="hint board-hint">マスをクリックすると達成・未達成を切り替えます。成立したラインは黄緑色で表示されます。</p>
+    <div class="buttons latest-buttons">
+      <button id="latest" disabled>最新の実績カード</button>
+    </div>
+  </section>
+
+  <section class="page-card page" id="settings" hidden>
+    <div class="row">
+      <h2>設定</h2>
+      <span class="muted">選択中 <span id="poolCount"></span> 件</span>
+    </div>
+    <p id="poolMessage" class="hint" aria-live="polite"></p>
+
+    <div class="pool-tools">
+      <input id="search" type="search" placeholder="目標を検索" aria-label="目標を検索">
+      <select id="filter" aria-label="難易度で絞り込み"><option value="all">すべての難易度</option></select>
+      <select id="categoryFilter" aria-label="種類で絞り込み"><option value="all">すべての種類</option></select>
+      <select id="enabledFilter" aria-label="抽選状態で絞り込み">
+        <option value="all">すべての状態</option>
+        <option value="yes">抽選対象のみ</option>
+        <option value="no">除外のみ</option>
+      </select>
+    </div>
+
+    <div id="poolList" class="pool"></div>
+  </section>
+
+  <section class="page-card page" id="historyPage" hidden>
+    <div class="row">
+      <h2>実績履歴</h2>
+      <div class="buttons history-heading-actions"><span class="muted" id="historyCount">0 件</span><button id="deleteAllHistory" disabled class="delete-button">履歴をすべて削除</button></div>
+    </div>
+    <div id="history" class="history"></div>
+  </section>
+</main>
+
+<dialog id="confirmDialog">
+  <div class="dialog-inner">
+    <h2 id="confirmTitle">新しいビンゴ</h2>
+    <p id="confirmText"></p>
+    <div class="buttons"><button id="confirmYes" class="primary">生成する</button><button id="confirmNo">キャンセル</button></div>
+  </div>
+</dialog>
+
+<dialog id="dialog">
+  <div class="dialog-inner">
+    <div class="row"><b>実績解除カード</b><button id="close">閉じる</button></div>
+    <div id="cardContent"></div>
+  </div>
+</dialog>
+
+<script src="./app.js" defer></script>
+</body>
+</html>
