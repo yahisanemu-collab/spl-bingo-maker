@@ -256,7 +256,23 @@ dialog::backdrop{background:rgba(15,23,42,.5)}
 .achievement.full .mini .linehit:nth-child(5n+4){background:#d6edb5;border-color:#effad9}
 .achievement.full .mini .linehit:nth-child(5n+5){background:#f8dfa2;border-color:#fff2c8}
 .achievement.full .difficulty-banner{border-top:2px solid #ffe0a1}
-.achievement.full[data-diff="all"] .difficulty-banner{background:var(--foil);color:#302538}
+.achievement.full[data-diff="easy"]{--gem:#8daaff;--glint:#abf5ff}
+.achievement.full[data-diff="normal"]{--gem:#76e99d;--glint:#e0ff90}
+.achievement.full[data-diff="hard"]{--gem:#ce97ff;--glint:#ffbde6}
+.achievement.full[data-diff="extreme"]{--gem:#ffad54;--glint:#ffe978}
+.achievement.full[data-diff="lucky"]{--gem:#55e3d0;--glint:#a0edff}
+.achievement.full:not([data-diff="all"]){
+  --foil:linear-gradient(115deg,#ffe09a,var(--gem) 18%,var(--glint) 35%,#fffbe5 43%,var(--gem) 59%,var(--glint) 82%,#ffdc87);
+}
+.achievement.full:not([data-diff="all"]) .mini .linehit{
+  background:linear-gradient(135deg,var(--glint),var(--gem));
+  border-color:#ffffff99;
+}
+.achievement.full:not([data-diff="all"]) .mini .linehit:nth-child(6n+1),
+.achievement.full:not([data-diff="all"]) .mini .linehit:nth-child(4n+5):nth-child(-n+21){
+  background:linear-gradient(135deg,#fffce2,#ffc75b);
+}
+.achievement.full[data-diff] .difficulty-banner{background:var(--foil);color:#302538}
 
 /* Existing layout rules moved out of HTML. */
 .board-hint{text-align:center}
