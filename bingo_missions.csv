@@ -61,7 +61,7 @@ hard-7,勝率70%（35勝以上）,勝率70%\n（35勝以上）,hard,win
 hard-8,5連続金表彰3つ,5連続\n金表彰3つ,hard,award
 hard-9,5連続トドメ数No.1獲得,5連続\nトドメ数No.1獲得,hard,award
 hard-10,5連続バトルNo.1,5連続\nバトルNo.1,hard,award
-hard-26,5連続注目度No.2,5連続\n注目度No.2,hard,award
+hard-26,5連続注目度No.1,5連続\n注目度No.1,hard,award
 hard-11,累計10回ノックアウト勝利,累計10回\nノックアウト勝利,hard,drama
 hard-12,3連続ノックアウト,3連続\nノックアウト,hard,drama
 hard-13,1試合2000P塗る,1試合2000P\n塗る,hard,paint
@@ -87,7 +87,7 @@ extreme-7,勝率80%（40勝以上）,勝率80%\n（40勝以上）,extreme,win
 extreme-8,10連続金表彰3つ,10連続\n金表彰3つ,extreme,award
 extreme-9,10連続トドメ数No.1獲得,10連続\nトドメ数No.1獲得,extreme,award
 extreme-10,10連続バトルNo.1,10連続\nバトルNo.1,extreme,award
-extreme-26,10連続注目度No.3,10連続\n注目度No.3,extreme,award
+extreme-26,10連続注目度No.1,10連続\n注目度No.1,extreme,award
 extreme-11,累計20回ノックアウト勝利,累計20回\nノックアウト勝利,extreme,drama
 extreme-12,5連続ノックアウト勝利,5連続\nノックアウト勝利,extreme,drama
 extreme-13,1試合2000P塗る,1試合2000P\n塗る,extreme,paint
